@@ -1,0 +1,26 @@
+name: Build and Push Image
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+env:
+  GIT_SSL_NO_VERIFY: "true"
+
+jobs:
+  build:
+    runs-on: k3s-builder
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Build and Push Image
+        run: |
+          IMAGE_NAME=$(echo "git.intern.lan/${{ gitea.repository }}" | tr '[:upper:]' '[:lower:]')
+          buildctl build \
+            --frontend dockerfile.v0 \
+            --local context=. \
+            --local dockerfile=. \
+            --opt filename=Containerfile \
+            --output type=image,name=${IMAGE_NAME}:latest,push=true
