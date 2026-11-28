@@ -21,6 +21,5 @@ jobs:
           buildctl build \
             --frontend dockerfile.v0 \
             --local context=. \
-            --local dockerfile=. \
-            --opt filename=Containerfile \
+            --local dockerfile=dockerfile \
             --output type=image,name=${IMAGE_NAME}:latest,push=true
